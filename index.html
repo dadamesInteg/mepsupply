@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MEP Supply — Miami's #1 HVAC & MEP Supply House</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── Design Tokens ───────────────────────────────────────────────── */
+    :root {
+      --teal:        #1B6B8C;
+      --teal-dark:   #134F6A;
+      --teal-light:  #2485AD;
+      --orange:      #F7931E;
+      --orange-dark: #D97A0E;
+      --silver:      #9EACB4;
+      --white:       #FFFFFF;
+      --off-white:   #F4F7F9;
+      --gray-100:    #EEF2F5;
+      --gray-200:    #D8E2E8;
+      --gray-400:    #7E95A0;
+      --gray-700:    #334D57;
+      --dark:        #0E2E3B;
+      --text:        #1A3540;
+      --text-light:  #5A7580;
+
+      --radius-sm:   6px;
+      --radius-md:   10px;
+      --radius-lg:   16px;
+      --radius-full: 9999px;
+
+      --shadow-sm:  0 1px 4px rgba(27,107,140,.10);
+      --shadow-md:  0 4px 20px rgba(27,107,140,.15);
+      --shadow-lg:  0 12px 40px rgba(27,107,140,.20);
+
+      --font: 'Inter', system-ui, sans-serif;
+    }
+
+    /* ─── Reset ───────────────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font); color: var(--text); background: var(--white); line-height: 1.6; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+
+    /* ─── Utilities ───────────────────────────────────────────────────── */
+    .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--font); font-weight: 700; font-size: 15px;
+      border: none; cursor: pointer; border-radius: var(--radius-sm);
+      padding: 14px 28px; transition: all .2s ease; text-decoration: none;
+      letter-spacing: .01em;
+    }
+    .btn-primary {
+      background: var(--orange); color: var(--white);
+      box-shadow: 0 4px 14px rgba(247,147,30,.35);
+    }
+    .btn-primary:hover { background: var(--orange-dark); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(247,147,30,.45); }
+    .btn-secondary {
+      background: transparent; color: var(--white);
+      border: 2px solid rgba(255,255,255,.55);
+    }
+    .btn-secondary:hover { background: rgba(255,255,255,.1); border-color: var(--white); }
+    .btn-outline {
+      background: transparent; color: var(--teal);
+      border: 2px solid var(--teal);
+    }
+    .btn-outline:hover { background: var(--teal); color: var(--white); }
+    .tag {
+      display: inline-block; background: rgba(247,147,30,.12); color: var(--orange);
+      font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+      padding: 4px 12px; border-radius: var(--radius-full);
+    }
+    .section-label { text-align: center; margin-bottom: 12px; }
+    .section-title {
+      font-size: clamp(28px, 4vw, 42px); font-weight: 800; color: var(--dark);
+      text-align: center; line-height: 1.2; margin-bottom: 16px;
+    }
+    .section-sub {
+      font-size: 17px; color: var(--text-light); text-align: center;
+      max-width: 580px; margin: 0 auto 56px;
+    }
+
+    /* ─── Navbar ──────────────────────────────────────────────────────── */
+    .navbar {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--white); border-bottom: 1px solid var(--gray-200);
+      box-shadow: var(--shadow-sm);
+    }
+    .navbar-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 68px;
+    }
+    .navbar-logo {
+      display: flex; align-items: center; gap: 10px;
+    }
+    .logo-mark {
+      width: 44px; height: 44px; border-radius: var(--radius-sm);
+      background: var(--teal); display: flex; align-items: center;
+      justify-content: center; flex-shrink: 0;
+    }
+    .logo-mark svg { width: 28px; height: 28px; }
+    .logo-text { line-height: 1; }
+    .logo-text .mep { font-size: 20px; font-weight: 900; color: var(--orange); letter-spacing: -.02em; }
+    .logo-text .supply { font-size: 11px; font-weight: 500; color: var(--silver); letter-spacing: .06em; text-transform: uppercase; }
+    .navbar-links { display: flex; align-items: center; gap: 32px; }
+    .navbar-links a { font-size: 14px; font-weight: 600; color: var(--gray-700); transition: color .2s; }
+    .navbar-links a:hover { color: var(--teal); }
+    .navbar-cta { display: flex; align-items: center; gap: 12px; }
+    .phone-link { font-size: 14px; font-weight: 700; color: var(--teal); }
+    .phone-link:hover { color: var(--orange); }
+    .nav-hamburger { display: none; background: none; border: none; cursor: pointer; padding: 4px; }
+    .nav-hamburger span {
+      display: block; width: 24px; height: 2px; background: var(--dark);
+      margin: 5px 0; border-radius: 2px; transition: all .3s;
+    }
+
+    /* ─── Hero ────────────────────────────────────────────────────────── */
+    .hero {
+      position: relative; overflow: hidden;
+      background: linear-gradient(135deg, var(--teal-dark) 0%, var(--teal) 50%, var(--teal-light) 100%);
+      padding: 100px 0 80px;
+    }
+    .hero::before {
+      content: ''; position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .hero-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 60px;
+      align-items: center; position: relative; z-index: 1;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(247,147,30,.18); border: 1px solid rgba(247,147,30,.35);
+      color: #FFB347; font-size: 13px; font-weight: 700; letter-spacing: .05em;
+      text-transform: uppercase; padding: 6px 14px; border-radius: var(--radius-full);
+      margin-bottom: 24px;
+    }
+    .hero-badge::before {
+      content: ''; width: 8px; height: 8px; border-radius: 50%;
+      background: var(--orange); flex-shrink: 0;
+    }
+    .hero h1 {
+      font-size: clamp(32px, 5vw, 58px); font-weight: 900; color: var(--white);
+      line-height: 1.1; margin-bottom: 20px; letter-spacing: -.02em;
+    }
+    .hero h1 span { color: var(--orange); }
+    .hero-sub {
+      font-size: 18px; color: rgba(255,255,255,.80); line-height: 1.65;
+      margin-bottom: 36px; max-width: 480px;
+    }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+    .hero-stats {
+      display: flex; gap: 32px; margin-top: 48px; padding-top: 36px;
+      border-top: 1px solid rgba(255,255,255,.15);
+    }
+    .hero-stat {}
+    .hero-stat .num { font-size: 30px; font-weight: 900; color: var(--white); line-height: 1; }
+    .hero-stat .num span { color: var(--orange); }
+    .hero-stat .lbl { font-size: 13px; color: rgba(255,255,255,.60); margin-top: 4px; font-weight: 500; }
+
+    /* Hero visual */
+    .hero-visual { position: relative; }
+    .hero-card-main {
+      background: var(--white); border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg); overflow: hidden;
+    }
+    .hero-card-top {
+      background: var(--gray-100); padding: 20px 24px;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .hero-card-top .dot { width: 10px; height: 10px; border-radius: 50%; }
+    .hero-card-top .dot:nth-child(1) { background: #FF5F56; }
+    .hero-card-top .dot:nth-child(2) { background: #FFBE2E; }
+    .hero-card-top .dot:nth-child(3) { background: #26C940; }
+    .hero-card-top .title { font-size: 13px; font-weight: 600; color: var(--gray-400); margin-left: 4px; }
+    .hero-card-body { padding: 28px; }
+    .product-row {
+      display: flex; align-items: center; gap: 16px;
+      padding: 14px 0; border-bottom: 1px solid var(--gray-100);
+    }
+    .product-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .product-icon {
+      width: 44px; height: 44px; border-radius: var(--radius-sm);
+      background: var(--off-white); display: flex; align-items: center;
+      justify-content: center; flex-shrink: 0; font-size: 22px;
+    }
+    .product-info { flex: 1; }
+    .product-info .name { font-size: 13px; font-weight: 700; color: var(--dark); }
+    .product-info .desc { font-size: 11px; color: var(--text-light); margin-top: 2px; }
+    .product-price { font-size: 14px; font-weight: 800; color: var(--teal); }
+    .hero-card-badge {
+      position: absolute; top: -16px; right: -16px;
+      background: var(--orange); color: var(--white);
+      border-radius: var(--radius-md); padding: 16px 20px;
+      box-shadow: var(--shadow-md); text-align: center;
+    }
+    .hero-card-badge .val { font-size: 28px; font-weight: 900; line-height: 1; }
+    .hero-card-badge .lbl { font-size: 11px; font-weight: 600; opacity: .85; margin-top: 2px; }
+    .hero-card-float {
+      position: absolute; bottom: -20px; left: -20px;
+      background: var(--white); border-radius: var(--radius-md);
+      box-shadow: var(--shadow-md); padding: 14px 18px;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .float-icon { font-size: 28px; }
+    .float-info .val { font-size: 14px; font-weight: 800; color: var(--dark); }
+    .float-info .lbl { font-size: 11px; color: var(--text-light); }
+
+    /* ─── Trust Bar ───────────────────────────────────────────────────── */
+    .trust-bar {
+      background: var(--off-white); border-bottom: 1px solid var(--gray-200);
+      padding: 18px 0;
+    }
+    .trust-inner {
+      display: flex; align-items: center; justify-content: center;
+      gap: 40px; flex-wrap: wrap;
+    }
+    .trust-item {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 13px; font-weight: 600; color: var(--gray-700);
+    }
+    .trust-item .icon { font-size: 18px; }
+
+    /* ─── Features ────────────────────────────────────────────────────── */
+    .features { padding: 96px 0; background: var(--white); }
+    .features-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px;
+    }
+    .feature-card {
+      padding: 32px 28px; border-radius: var(--radius-lg);
+      border: 1px solid var(--gray-200); background: var(--white);
+      transition: all .25s ease; position: relative; overflow: hidden;
+    }
+    .feature-card::after {
+      content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+      height: 3px; background: var(--teal); transform: scaleX(0);
+      transform-origin: left; transition: transform .3s ease;
+    }
+    .feature-card:hover { box-shadow: var(--shadow-md); border-color: var(--gray-200); transform: translateY(-4px); }
+    .feature-card:hover::after { transform: scaleX(1); }
+    .feature-icon {
+      width: 56px; height: 56px; border-radius: var(--radius-md);
+      background: rgba(27,107,140,.10); display: flex; align-items: center;
+      justify-content: center; font-size: 26px; margin-bottom: 20px;
+    }
+    .feature-card.highlight .feature-icon { background: rgba(247,147,30,.12); }
+    .feature-title { font-size: 18px; font-weight: 800; color: var(--dark); margin-bottom: 10px; }
+    .feature-desc { font-size: 14px; color: var(--text-light); line-height: 1.7; }
+
+    /* ─── Categories ──────────────────────────────────────────────────── */
+    .categories { padding: 0 0 96px; background: var(--white); }
+    .categories-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .cat-card {
+      border-radius: var(--radius-lg); overflow: hidden;
+      position: relative; cursor: pointer;
+      transition: transform .25s ease, box-shadow .25s ease;
+      aspect-ratio: 4/3;
+    }
+    .cat-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+    .cat-bg {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 60px;
+    }
+    .cat-bg-hvac    { background: linear-gradient(135deg, #1B6B8C 0%, #2485AD 100%); }
+    .cat-bg-electric{ background: linear-gradient(135deg, #F7931E 0%, #FFB347 100%); }
+    .cat-bg-plumbing{ background: linear-gradient(135deg, #134F6A 0%, #1B6B8C 100%); }
+    .cat-bg-tools   { background: linear-gradient(135deg, #D97A0E 0%, #F7931E 100%); }
+    .cat-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(14,46,59,.85) 0%, transparent 60%);
+    }
+    .cat-label {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      padding: 20px 18px;
+    }
+    .cat-label .name { font-size: 16px; font-weight: 800; color: var(--white); }
+    .cat-label .items { font-size: 12px; color: rgba(255,255,255,.65); margin-top: 2px; }
+
+    /* ─── Pricing ─────────────────────────────────────────────────────── */
+    .pricing { padding: 96px 0; background: var(--off-white); }
+    .pricing-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+      align-items: stretch;
+    }
+    .price-card {
+      background: var(--white); border-radius: var(--radius-lg);
+      border: 1px solid var(--gray-200); padding: 36px 32px;
+      display: flex; flex-direction: column; position: relative;
+      transition: box-shadow .25s ease;
+    }
+    .price-card:hover { box-shadow: var(--shadow-md); }
+    .price-card.featured {
+      background: var(--teal); border-color: var(--teal);
+      box-shadow: var(--shadow-lg);
+    }
+    .price-card.featured * { color: var(--white) !important; }
+    .price-badge {
+      position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+      background: var(--orange); color: var(--white);
+      font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+      padding: 5px 16px; border-radius: var(--radius-full);
+      box-shadow: 0 4px 12px rgba(247,147,30,.4);
+    }
+    .price-tier { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--text-light); margin-bottom: 8px; }
+    .price-tier.light { color: rgba(255,255,255,.7); }
+    .price-title { font-size: 22px; font-weight: 800; color: var(--dark); margin-bottom: 6px; }
+    .price-desc { font-size: 14px; color: var(--text-light); margin-bottom: 28px; line-height: 1.6; }
+    .price-amount { display: flex; align-items: baseline; gap: 4px; margin-bottom: 28px; }
+    .price-currency { font-size: 20px; font-weight: 700; color: var(--teal); }
+    .price-num { font-size: 52px; font-weight: 900; line-height: 1; color: var(--dark); letter-spacing: -.03em; }
+    .price-period { font-size: 14px; color: var(--text-light); }
+    .price-features { list-style: none; margin-bottom: 32px; flex: 1; }
+    .price-features li {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 14px; color: var(--text); padding: 9px 0;
+      border-bottom: 1px solid var(--gray-100);
+    }
+    .price-features li:last-child { border-bottom: none; }
+    .price-features li::before {
+      content: '✓'; width: 20px; height: 20px; border-radius: 50%;
+      background: rgba(27,107,140,.10); color: var(--teal);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 800; flex-shrink: 0;
+    }
+    .price-card.featured .price-features li::before {
+      background: rgba(255,255,255,.2); color: var(--white);
+    }
+    .price-card.featured .price-features li { border-color: rgba(255,255,255,.12); }
+    .price-cta { width: 100%; text-align: center; padding: 14px; border-radius: var(--radius-sm); font-size: 15px; font-weight: 700; cursor: pointer; transition: all .2s; border: none; }
+    .price-cta-default { background: var(--off-white); color: var(--teal); }
+    .price-cta-default:hover { background: var(--gray-100); }
+    .price-cta-featured { background: var(--orange); color: var(--white); box-shadow: 0 4px 14px rgba(247,147,30,.4); }
+    .price-cta-featured:hover { background: var(--orange-dark); transform: translateY(-1px); }
+
+    /* ─── Testimonials ────────────────────────────────────────────────── */
+    .testimonials { padding: 96px 0; background: var(--white); }
+    .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .testi-card {
+      background: var(--off-white); border-radius: var(--radius-lg);
+      padding: 28px; border: 1px solid var(--gray-200);
+    }
+    .testi-stars { color: var(--orange); font-size: 14px; margin-bottom: 14px; letter-spacing: 2px; }
+    .testi-text { font-size: 14px; color: var(--text); line-height: 1.75; margin-bottom: 20px; font-style: italic; }
+    .testi-author { display: flex; align-items: center; gap: 12px; }
+    .testi-avatar {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: var(--teal); color: var(--white);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px; font-weight: 800; flex-shrink: 0;
+    }
+    .testi-name { font-size: 14px; font-weight: 700; color: var(--dark); }
+    .testi-role { font-size: 12px; color: var(--text-light); }
+
+    /* ─── CTA Banner ──────────────────────────────────────────────────── */
+    .cta-banner {
+      padding: 80px 0;
+      background: linear-gradient(135deg, var(--teal-dark) 0%, var(--teal) 100%);
+      position: relative; overflow: hidden;
+    }
+    .cta-banner::before {
+      content: ''; position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M0 40L40 0H20L0 20M40 40V20L20 40'/%3E%3C/g%3E%3C/svg%3E");
+    }
+    .cta-inner { position: relative; z-index: 1; text-align: center; }
+    .cta-inner h2 { font-size: clamp(26px, 4vw, 44px); font-weight: 900; color: var(--white); margin-bottom: 16px; letter-spacing: -.02em; }
+    .cta-inner p { font-size: 18px; color: rgba(255,255,255,.75); margin-bottom: 36px; max-width: 520px; margin-left: auto; margin-right: auto; }
+    .cta-actions { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+    .cta-phone {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 22px; font-weight: 900; color: var(--white); margin-top: 28px;
+      justify-content: center;
+    }
+    .cta-phone .icon { font-size: 20px; }
+
+    /* ─── Footer ──────────────────────────────────────────────────────── */
+    .footer { background: var(--dark); padding: 64px 0 0; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; padding-bottom: 48px; }
+    .footer-brand .logo-mark { background: var(--teal); width: 48px; height: 48px; }
+    .footer-brand .mep { color: var(--orange); }
+    .footer-brand .supply { color: var(--silver); }
+    .footer-tagline { font-size: 14px; color: rgba(255,255,255,.5); margin-top: 16px; line-height: 1.7; max-width: 260px; }
+    .footer-social { display: flex; gap: 10px; margin-top: 24px; }
+    .social-btn {
+      width: 36px; height: 36px; border-radius: var(--radius-sm);
+      background: rgba(255,255,255,.08); display: flex; align-items: center;
+      justify-content: center; font-size: 16px; transition: background .2s;
+      cursor: pointer;
+    }
+    .social-btn:hover { background: var(--teal); }
+    .footer-col h4 { font-size: 13px; font-weight: 700; color: var(--white); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 20px; }
+    .footer-col ul li { margin-bottom: 10px; }
+    .footer-col ul li a { font-size: 14px; color: rgba(255,255,255,.50); transition: color .2s; }
+    .footer-col ul li a:hover { color: var(--orange); }
+    .footer-contact-item { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 14px; }
+    .footer-contact-item .icon { font-size: 16px; margin-top: 1px; flex-shrink: 0; }
+    .footer-contact-item p { font-size: 14px; color: rgba(255,255,255,.50); line-height: 1.5; }
+    .footer-contact-item a { font-size: 14px; color: rgba(255,255,255,.50); transition: color .2s; }
+    .footer-contact-item a:hover { color: var(--orange); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.08);
+      padding: 20px 0; display: flex; align-items: center;
+      justify-content: space-between; flex-wrap: gap;
+    }
+    .footer-bottom p { font-size: 13px; color: rgba(255,255,255,.35); }
+    .footer-bottom-links { display: flex; gap: 24px; }
+    .footer-bottom-links a { font-size: 13px; color: rgba(255,255,255,.35); transition: color .2s; }
+    .footer-bottom-links a:hover { color: var(--white); }
+
+    /* ─── Responsive ──────────────────────────────────────────────────── */
+    @media (max-width: 1024px) {
+      .features-grid { grid-template-columns: repeat(2, 1fr); }
+      .categories-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .navbar-links { display: none; }
+      .nav-hamburger { display: block; }
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-visual { display: none; }
+      .hero { padding: 72px 0 60px; }
+      .hero-stats { flex-wrap: wrap; gap: 20px; }
+      .features-grid { grid-template-columns: 1fr; }
+      .categories-grid { grid-template-columns: repeat(2, 1fr); }
+      .pricing-grid { grid-template-columns: 1fr; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+      .trust-inner { gap: 20px; }
+    }
+
+    @media (max-width: 480px) {
+      .container { padding: 0 16px; }
+      .categories-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ─── Navbar ─────────────────────────────────────────────────────── -->
+  <nav class="navbar">
+    <div class="container">
+      <div class="navbar-inner">
+        <a href="#" class="navbar-logo">
+          <div class="logo-mark">
+            <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M4 14L10 6H18L24 14L18 22H10L4 14Z" fill="none" stroke="#F7931E" stroke-width="2.2"/>
+              <path d="M9 14L14 8L19 14L14 20L9 14Z" fill="#F7931E"/>
+            </svg>
+          </div>
+          <div class="logo-text">
+            <div class="mep">MEP</div>
+            <div class="supply">Supply, CORP</div>
+          </div>
+        </a>
+        <div class="navbar-links">
+          <a href="#features">Products</a>
+          <a href="#categories">Categories</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <div class="navbar-cta">
+          <a href="tel:7542640516" class="phone-link">📞 754-264-0516</a>
+          <a href="https://www.mepsupply.net/" class="btn btn-primary" style="padding: 10px 20px; font-size: 14px;">Shop Now</a>
+        </div>
+        <button class="nav-hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ─── Hero ──────────────────────────────────────────────────────── -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-content">
+          <div class="hero-badge">Miami's #1 MEP Supply House</div>
+          <h1>Everything You Need for <span>HVAC, Electrical</span> & Plumbing</h1>
+          <p class="hero-sub">
+            Professional-grade mechanical, electrical, and plumbing equipment. Serving contractors and builders across South Florida with in-stock inventory and expert support.
+          </p>
+          <div class="hero-actions">
+            <a href="https://www.mepsupply.net/" class="btn btn-primary">Browse Products →</a>
+            <a href="tel:7542640516" class="btn btn-secondary">📞 Get a Quote</a>
+          </div>
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <div class="num">5K<span>+</span></div>
+              <div class="lbl">SKUs In Stock</div>
+            </div>
+            <div class="hero-stat">
+              <div class="num">17<span>+</span></div>
+              <div class="lbl">SEER Systems</div>
+            </div>
+            <div class="hero-stat">
+              <div class="num">24h</div>
+              <div class="lbl">Quick Shipping</div>
+            </div>
+            <div class="hero-stat">
+              <div class="num">10<span>+</span></div>
+              <div class="lbl">Top Brands</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div style="position:relative; padding: 20px 20px 40px;">
+            <div class="hero-card-badge">
+              <div class="val">17</div>
+              <div class="lbl">SEER Rating</div>
+            </div>
+            <div class="hero-card-main">
+              <div class="hero-card-top">
+                <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                <span class="title">MEP Supply — Miami Showroom</span>
+              </div>
+              <div class="hero-card-body">
+                <div class="product-row">
+                  <div class="product-icon">❄️</div>
+                  <div class="product-info">
+                    <div class="name">Mini-Split Ductless System</div>
+                    <div class="desc">Wall Mount · 12,000 BTU · 17 SEER</div>
+                  </div>
+                  <div class="product-price">$699</div>
+                </div>
+                <div class="product-row">
+                  <div class="product-icon">🌀</div>
+                  <div class="product-info">
+                    <div class="name">VRF Multi-Zone Condenser</div>
+                    <div class="desc">Commercial · 3-Ton · Up to 8 Zones</div>
+                  </div>
+                  <div class="product-price">$3,450</div>
+                </div>
+                <div class="product-row">
+                  <div class="product-icon">💧</div>
+                  <div class="product-info">
+                    <div class="name">Condensate Pump Kit</div>
+                    <div class="desc">Universal · 120V · Overflow Switch</div>
+                  </div>
+                  <div class="product-price">$89</div>
+                </div>
+                <div class="product-row">
+                  <div class="product-icon">🔌</div>
+                  <div class="product-info">
+                    <div class="name">Smart Thermostat</div>
+                    <div class="desc">Wi-Fi · 7-Day Programmable</div>
+                  </div>
+                  <div class="product-price">$129</div>
+                </div>
+              </div>
+            </div>
+            <div class="hero-card-float">
+              <div class="float-icon">🚚</div>
+              <div class="float-info">
+                <div class="val">Same-Day Pickup</div>
+                <div class="lbl">Miami, FL · Open Mon–Sat</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Trust Bar ──────────────────────────────────────────────────── -->
+  <div class="trust-bar">
+    <div class="container">
+      <div class="trust-inner">
+        <div class="trust-item"><span class="icon">✅</span> Licensed & Insured</div>
+        <div class="trust-item"><span class="icon">🏆</span> Top Brand Authorized Dealer</div>
+        <div class="trust-item"><span class="icon">🚚</span> Fast South Florida Delivery</div>
+        <div class="trust-item"><span class="icon">💬</span> Expert Technical Support</div>
+        <div class="trust-item"><span class="icon">💲</span> Contractor Pricing Available</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── Features ──────────────────────────────────────────────────── -->
+  <section class="features" id="features">
+    <div class="container">
+      <div class="section-label"><span class="tag">Why Choose Us</span></div>
+      <h2 class="section-title">Built for Contractors & Builders</h2>
+      <p class="section-sub">We stock what you need, when you need it — with the expertise to back it up.</p>
+      <div class="features-grid">
+        <div class="feature-card highlight">
+          <div class="feature-icon" style="background:rgba(247,147,30,.12);">❄️</div>
+          <div class="feature-title">HVAC Systems</div>
+          <div class="feature-desc">Mini-splits, multi-zone VRF, RTUs, split systems — from 9,000 BTU residential units to large commercial installations. 14–17 SEER rated.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🔌</div>
+          <div class="feature-title">Electrical Supplies</div>
+          <div class="feature-desc">Panels, breakers, wiring accessories, conduit, and more. Everything your electrical crew needs from a single trusted source in Miami.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">💧</div>
+          <div class="feature-title">Plumbing & Piping</div>
+          <div class="feature-desc">PVC, copper, PEX fittings, valves, pumps, and plumbing fixtures for residential and light commercial projects.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🧰</div>
+          <div class="feature-title">Tools & Accessories</div>
+          <div class="feature-desc">Gauges, recovery machines, vacuum pumps, refrigerant, thermostats, condensate pumps, heater kits, and filters — always in stock.</div>
+        </div>
+        <div class="feature-card highlight">
+          <div class="feature-icon" style="background:rgba(247,147,30,.12);">💼</div>
+          <div class="feature-title">Contractor Accounts</div>
+          <div class="feature-desc">Open a trade account and get access to wholesale pricing, net payment terms, bulk order discounts, and a dedicated account manager.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🗓️</div>
+          <div class="feature-title">Filter Replacement Program</div>
+          <div class="feature-desc">Ask about our special pricing and stocking program for preventive maintenance filter replacements — perfect for property managers and service contractors.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Categories ────────────────────────────────────────────────── -->
+  <section class="categories" id="categories">
+    <div class="container">
+      <div class="section-label"><span class="tag">Product Lines</span></div>
+      <h2 class="section-title">Shop by Category</h2>
+      <p class="section-sub">Thousands of SKUs available. In-store pickup in Miami or fast shipping across Florida.</p>
+      <div class="categories-grid">
+        <a href="https://www.mepsupply.net/" class="cat-card">
+          <div class="cat-bg cat-bg-hvac"><span>❄️</span></div>
+          <div class="cat-overlay"></div>
+          <div class="cat-label">
+            <div class="name">Mechanical / HVAC</div>
+            <div class="items">Mini-splits · VRF · RTUs · Air Handlers</div>
+          </div>
+        </a>
+        <a href="https://www.mepsupply.net/" class="cat-card">
+          <div class="cat-bg cat-bg-electric"><span>⚡</span></div>
+          <div class="cat-overlay"></div>
+          <div class="cat-label">
+            <div class="name">Electrical</div>
+            <div class="items">Panels · Breakers · Wiring · Conduit</div>
+          </div>
+        </a>
+        <a href="https://www.mepsupply.net/" class="cat-card">
+          <div class="cat-bg cat-bg-plumbing"><span>🔧</span></div>
+          <div class="cat-overlay"></div>
+          <div class="cat-label">
+            <div class="name">Plumbing</div>
+            <div class="items">PVC · Copper · PEX · Valves · Pumps</div>
+          </div>
+        </a>
+        <a href="https://www.mepsupply.net/" class="cat-card">
+          <div class="cat-bg cat-bg-tools"><span>🧰</span></div>
+          <div class="cat-overlay"></div>
+          <div class="cat-label">
+            <div class="name">Tools & Accessories</div>
+            <div class="items">Refrigerant · Thermostats · Filters</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Pricing ───────────────────────────────────────────────────── -->
+  <section class="pricing" id="pricing">
+    <div class="container">
+      <div class="section-label"><span class="tag">Account Tiers</span></div>
+      <h2 class="section-title">Pricing That Works for Your Business</h2>
+      <p class="section-sub">Whether you're a homeowner, a small contractor, or a large commercial builder — we have a plan for you.</p>
+      <div class="pricing-grid">
+
+        <!-- Retail -->
+        <div class="price-card">
+          <div class="price-tier">Residential</div>
+          <div class="price-title">Retail Customer</div>
+          <div class="price-desc">Perfect for homeowners and one-off projects. No account needed.</div>
+          <div class="price-amount">
+            <span class="price-currency">$</span>
+            <span class="price-num">0</span>
+            <span class="price-period">to sign up</span>
+          </div>
+          <ul class="price-features">
+            <li>Full online catalog access</li>
+            <li>In-store pickup, Miami FL</li>
+            <li>Standard shipping rates</li>
+            <li>Product warranties included</li>
+            <li>Phone & email support</li>
+          </ul>
+          <a href="https://www.mepsupply.net/" class="price-cta price-cta-default btn">Shop Now →</a>
+        </div>
+
+        <!-- Contractor (featured) -->
+        <div class="price-card featured">
+          <div class="price-badge">Most Popular</div>
+          <div class="price-tier light">Commercial</div>
+          <div class="price-title">Contractor Account</div>
+          <div class="price-desc">For licensed contractors, HVAC technicians, and service companies.</div>
+          <div class="price-amount">
+            <span class="price-currency" style="color:#FFB347">$</span>
+            <span class="price-num" style="color:var(--white)">Free</span>
+          </div>
+          <ul class="price-features">
+            <li>Wholesale contractor pricing</li>
+            <li>Net-30 payment terms</li>
+            <li>Bulk order discounts</li>
+            <li>Dedicated account manager</li>
+            <li>Priority stock reservation</li>
+            <li>Filter replacement program</li>
+          </ul>
+          <a href="tel:7542640516" class="price-cta price-cta-featured btn">Open an Account →</a>
+        </div>
+
+        <!-- Builder -->
+        <div class="price-card">
+          <div class="price-tier">Enterprise</div>
+          <div class="price-title">Builder / Developer</div>
+          <div class="price-desc">For large developers, property managers, and general contractors with ongoing volume.</div>
+          <div class="price-amount">
+            <span class="price-num" style="font-size:36px; color:var(--dark)">Custom</span>
+          </div>
+          <ul class="price-features">
+            <li>Custom project pricing</li>
+            <li>On-site delivery coordination</li>
+            <li>Multi-project discounts</li>
+            <li>VRF & commercial system specs</li>
+            <li>Dedicated project rep</li>
+            <li>Invoice & billing management</li>
+          </ul>
+          <a href="tel:7542640516" class="price-cta price-cta-default btn">Contact Sales →</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Testimonials ──────────────────────────────────────────────── -->
+  <section class="testimonials">
+    <div class="container">
+      <div class="section-label"><span class="tag">Reviews</span></div>
+      <h2 class="section-title">Trusted by South Florida Contractors</h2>
+      <p class="section-sub">Hear from the pros who rely on MEP Supply every day.</p>
+      <div class="testimonials-grid">
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">"Best supply house in Miami, hands down. They always have the mini-splits I need in stock and the pricing beats everyone else. My go-to for every HVAC job."</p>
+          <div class="testi-author">
+            <div class="testi-avatar">CR</div>
+            <div>
+              <div class="testi-name">Carlos R.</div>
+              <div class="testi-role">HVAC Contractor, Miami Beach</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">"Opened a contractor account and it changed my business. Net-30 terms, bulk pricing on filters, and a team that actually knows the products. Highly recommend."</p>
+          <div class="testi-author">
+            <div class="testi-avatar" style="background:var(--orange);">JM</div>
+            <div>
+              <div class="testi-name">José M.</div>
+              <div class="testi-role">General Contractor, Doral FL</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">"I manage 20+ commercial units and their filter replacement program saves me so much time. Reliable stock, fast pickup, and the staff is super knowledgeable."</p>
+          <div class="testi-author">
+            <div class="testi-avatar" style="background:var(--teal-dark);">LP</div>
+            <div>
+              <div class="testi-name">Laura P.</div>
+              <div class="testi-role">Property Manager, Brickell</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── CTA Banner ────────────────────────────────────────────────── -->
+  <section class="cta-banner" id="contact">
+    <div class="container">
+      <div class="cta-inner">
+        <h2>Ready to Order? We're Here to Help.</h2>
+        <p>Visit our Miami showroom or call us now. Our team of MEP experts will help you find the right equipment at the right price.</p>
+        <div class="cta-actions">
+          <a href="https://www.mepsupply.net/" class="btn btn-primary" style="font-size:16px; padding:16px 32px;">Browse All Products →</a>
+          <a href="tel:7542640516" class="btn btn-secondary" style="font-size:16px; padding:16px 32px;">📞 Call Us Today</a>
+        </div>
+        <div class="cta-phone">
+          <span class="icon">📍</span>
+          Miami, Florida &nbsp;·&nbsp; Mon–Fri 8am–6pm, Sat 8am–2pm
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Footer ────────────────────────────────────────────────────── -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="navbar-logo" style="margin-bottom:0;">
+            <div class="logo-mark">
+              <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M4 14L10 6H18L24 14L18 22H10L4 14Z" fill="none" stroke="#F7931E" stroke-width="2.2"/>
+                <path d="M9 14L14 8L19 14L14 20L9 14Z" fill="#F7931E"/>
+              </svg>
+            </div>
+            <div class="logo-text">
+              <div class="mep" style="color:var(--orange)">MEP</div>
+              <div class="supply">Supply, CORP</div>
+            </div>
+          </div>
+          <p class="footer-tagline">Miami's leading HVAC, electrical, and plumbing supply house. Serving South Florida contractors and builders since day one.</p>
+          <div class="footer-social">
+            <div class="social-btn">📘</div>
+            <div class="social-btn">📸</div>
+            <div class="social-btn">🐦</div>
+            <div class="social-btn">▶️</div>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Products</h4>
+          <ul>
+            <li><a href="https://www.mepsupply.net/">Mini-Split Systems</a></li>
+            <li><a href="https://www.mepsupply.net/">VRF / VRV Systems</a></li>
+            <li><a href="https://www.mepsupply.net/">Split System Condensers</a></li>
+            <li><a href="https://www.mepsupply.net/">Air Handlers</a></li>
+            <li><a href="https://www.mepsupply.net/">Electrical Supplies</a></li>
+            <li><a href="https://www.mepsupply.net/">Plumbing & Piping</a></li>
+            <li><a href="https://www.mepsupply.net/">Tools & Accessories</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="https://www.mepsupply.net/">About Us</a></li>
+            <li><a href="https://www.mepsupply.net/">Contractor Accounts</a></li>
+            <li><a href="https://www.mepsupply.net/">Filter Program</a></li>
+            <li><a href="https://www.mepsupply.net/">Brands We Carry</a></li>
+            <li><a href="https://www.mepsupply.net/">Shipping Policy</a></li>
+            <li><a href="https://www.mepsupply.net/">Returns</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <div class="footer-contact-item">
+            <span class="icon">📞</span>
+            <a href="tel:7542640516">754-264-0516</a>
+          </div>
+          <div class="footer-contact-item">
+            <span class="icon">🌐</span>
+            <a href="https://www.mepsupply.net/">www.mepsupply.net</a>
+          </div>
+          <div class="footer-contact-item">
+            <span class="icon">📍</span>
+            <p>Miami, Florida<br>South Florida Area</p>
+          </div>
+          <div class="footer-contact-item">
+            <span class="icon">🕐</span>
+            <p>Mon–Fri: 8am–6pm<br>Sat: 8am–2pm</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2024 MEP Supply, CORP. All rights reserved.</p>
+        <div class="footer-bottom-links">
+          <a href="https://www.mepsupply.net/">Privacy Policy</a>
+          <a href="https://www.mepsupply.net/">Terms of Service</a>
+          <a href="https://www.mepsupply.net/">Sitemap</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
